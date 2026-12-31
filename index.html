@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<title>胖虎的 2026 运动报告</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Baloo+2:wght@700;800&family=ZCOOL+KuaiLe&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#070b14;--card-a:#152034;--card-b:#0e1828;
+  --line:rgba(255,255,255,.07);--line-2:rgba(255,255,255,.13);
+  --lime:#d9ff5e;--mint:#7fe9e3;--lilac:#cfbcff;--coral:#ff8f7a;
+  --text:#f3f6fd;--muted:#a8b7d0;--dim:#7b8ba6;
+}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--text);
+  font:16px/1.56 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(90% 42% at 50% -6%,rgba(217,255,94,.16),rgba(217,255,94,0) 70%),
+    radial-gradient(60% 30% at 100% 100%,rgba(127,233,227,.07),rgba(127,233,227,0) 70%);
+}
+main{
+  position:relative;z-index:1;max-width:520px;margin:auto;
+  padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(30px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+}
+h1,h2,h3,p,ol,ul{margin:0}
+ol,ul{padding:0;list-style:none}
+header,section,blockquote{position:relative;border-radius:22px;padding:clamp(18px,5.2vw,26px);margin:0 0 11px;overflow:hidden}
+section{
+  background:linear-gradient(168deg,var(--card-a),var(--card-b) 74%);
+  border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 44px -34px rgba(0,0,0,.9);
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* ---------- 封面 ---------- */
+header{
+  background:linear-gradient(160deg,#e8ff86 0%,var(--lime) 54%,#c9f63f 100%);
+  color:#101a15;border-radius:26px;padding-bottom:clamp(20px,6vw,28px);
+  box-shadow:0 30px 60px -40px rgba(217,255,94,.5);
+}
+header::after{
+  content:"";position:absolute;right:-34px;top:-46px;width:198px;height:198px;border-radius:50%;
+  border:1px solid rgba(20,34,26,.12);
+  box-shadow:0 0 0 13px rgba(20,34,26,.05),0 0 0 26px rgba(20,34,26,.03);
+  pointer-events:none;
+}
+
+/* 封面右上角头像 */
+.avatar{position:absolute;top:clamp(15px,4.2vw,22px);right:clamp(15px,4.2vw,22px);width:clamp(78px,21vw,102px);margin:0;z-index:2}
+.avatar::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(18,36,28,.22)}
+.avatar img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;
+  border:3px solid #16281f;
+  box-shadow:0 0 0 3px rgba(255,255,255,.5),0 14px 22px -12px rgba(9,20,14,.65);
+  transform:rotate(-3deg)}
+header>*{position:relative;z-index:1}
+.eyebrow{font-size:.69rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+header .eyebrow{color:#2c3d28}
+h1{line-height:.86;letter-spacing:-.03em;color:#1e3d2b;font-weight:800;
+  font-family:"Baloo 2","M PLUS Rounded 1c","Arial Rounded MT Bold",-apple-system,"PingFang SC",sans-serif}
+h1 .name{display:block;
+  font-family:"Yuanti SC","ZCOOL KuaiLe","Hiragino Maru Gothic ProN","Baloo 2","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-weight:800;font-size:clamp(1.14rem,5.5vw,1.44rem);line-height:1.3;letter-spacing:.01em;
+  color:#1f4130;-webkit-text-stroke:.6px currentColor;
+  margin-bottom:clamp(7px,2.2vw,12px);padding-right:clamp(92px,25vw,116px)}
+h1 .year{display:block;font-size:clamp(4.6rem,23.4vw,7.3rem);letter-spacing:-.03em;line-height:.88;font-weight:800;
+  -webkit-text-stroke:.9px currentColor;
+  text-shadow:0 6px 0 rgba(20,52,36,.15);
+  transform:rotate(-1.8deg);transform-origin:left bottom}
+.hero-rule{height:1px;background:rgba(18,36,28,.24);margin:16px 0 13px}
+.lede{font-size:.88rem;font-weight:700;line-height:1.55;color:#1e3527}
+
+/* ---------- 四个大数 ---------- */
+.board{background:linear-gradient(168deg,#111d31,#0c1524 78%);padding:0;display:grid;grid-template-columns:1fr 1fr}
+.board div{padding:16px 15px 14px;min-width:0}
+.board div:nth-child(odd){border-right:1px solid var(--line)}
+.board div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.board b{display:block;font-size:clamp(1.22rem,5.4vw,1.6rem);line-height:1.08;letter-spacing:-.05em}
+.board b .u{font-size:.55em;font-weight:700;margin-left:.14em;letter-spacing:0;color:#cfe0ff}
+.board small{display:block;margin-top:5px;font-size:.71rem;color:var(--dim);font-weight:600}
+
+/* ---------- 章节头 ---------- */
+section{--a:var(--lime)}
+section.mint{--a:var(--mint)}
+section.lilac{--a:var(--lilac)}
+section.coral{--a:var(--coral)}
+.tag{display:flex;align-items:center;gap:8px;font-size:.68rem;font-weight:800;letter-spacing:.14em;color:var(--a);opacity:.92;margin-bottom:9px}
+.tag::before{content:"";width:14px;height:1px;background:currentColor;opacity:.6}
+h2{font-size:clamp(1.24rem,5.4vw,1.7rem);line-height:1.24;letter-spacing:-.034em;margin-bottom:7px}
+h2.en{font-family:"Helvetica Neue",Arial,sans-serif;font-size:clamp(1.5rem,6.4vw,2rem);letter-spacing:-.04em;font-weight:800}
+.sub{color:var(--muted);font-size:.83rem;margin-bottom:16px}
+.hair{height:1px;background:var(--line);margin:16px 0}
+.note-line{
+  margin-top:15px;padding:12px 13px;border-radius:13px;
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid var(--line);border-left:2px solid var(--a);
+  font-size:.85rem;line-height:1.58;color:#e3ebf8;
+}
+.note-line b{color:var(--a)}
+
+/* ---------- 六个大数 ---------- */
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cell{padding:11px 11px 10px;border-radius:14px;min-width:0;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012));border:1px solid var(--line)}
+.cell .lab{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.cell .lab svg{width:15px;height:15px;stroke:var(--a);opacity:.85;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.cell .lab span{font-size:.7rem;color:#b6c5dd;font-weight:700;letter-spacing:.04em}
+.cell b{display:block;font-size:clamp(1.04rem,4.9vw,1.36rem);line-height:1.1;letter-spacing:-.048em;white-space:nowrap;color:#fff;margin-bottom:2px}
+.cell b em{font-style:normal;font-size:.55em;font-weight:700;color:#cfe0ff;margin-left:.16em;letter-spacing:0}
+.cell i{display:block;font-style:normal;font-size:.67rem;color:#8899b4;line-height:1.4}
+.convert{margin-top:12px;font-size:.79rem;color:#b8c6dc;line-height:1.64}
+.convert b{color:var(--mint);font-weight:800}
+
+/* ---------- 同比 ---------- */
+.yoy{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.y{padding:11px 11px 10px;border-radius:14px;min-width:0;background:linear-gradient(160deg,rgba(217,255,94,.07),rgba(217,255,94,.015));border:1px solid rgba(217,255,94,.14)}
+.y span{display:block;font-size:.69rem;color:#bccbe0;font-weight:700}
+.y b{display:block;margin:3px 0 3px;font-size:clamp(1.14rem,5.3vw,1.5rem);line-height:1.04;letter-spacing:-.05em;color:var(--lime);white-space:nowrap}
+.y b em{font-style:normal;font-size:.5em;font-weight:700;color:#f0ffc0;margin-left:.12em;letter-spacing:0}
+.y i{display:block;font-style:normal;font-size:.66rem;line-height:1.45;color:#94a5bf}
+
+/* ---------- 节奏 ---------- */
+.attend{display:flex;gap:16px;align-items:center}
+.ring{
+  flex:0 0 auto;width:124px;height:124px;border-radius:50%;position:relative;
+  background:conic-gradient(var(--a) 0 49.9%,rgba(255,255,255,.09) 49.9% 100%);
+  display:grid;place-items:center;box-shadow:0 0 34px -14px rgba(127,233,227,.55);
+}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#101a2b}
+.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.08)}
+.ring .in{position:relative;text-align:center;line-height:1.12}
+.ring .in b{display:block;font-size:1.5rem;letter-spacing:-.05em;line-height:1}
+.ring .in small{display:block;font-size:.56rem;color:var(--muted);font-weight:700;letter-spacing:.05em;margin-top:3px}
+.ring .in em{display:block;font-style:normal;font-size:.68rem;color:var(--a);font-weight:800;margin-top:2px}
+.attend .facts{min-width:0;display:grid;gap:8px}
+.attend .facts p{font-size:.82rem;color:#d7e0ee;line-height:1.42}
+.attend .facts p b{color:#fff;font-size:.94rem;letter-spacing:-.02em}
+.attend .facts p s{text-decoration:none;color:var(--dim);font-size:.75rem;display:block}
+
+/* ---------- 强度图 ---------- */
+.chartbox{position:relative;padding:2px 0 0}
+.chartbox::before{
+  content:"";position:absolute;left:0;right:0;top:14px;height:96px;pointer-events:none;
+  background:linear-gradient(to bottom,var(--line) 1px,transparent 1px) 0 0/100% 32px repeat-y;
+  opacity:.7;
+}
+.chart{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:0}
+.bar{display:grid;grid-template-rows:14px 96px 15px;gap:3px;text-align:center;min-width:0;align-items:end}
+.bar small,.bar span{font-size:clamp(.47rem,2.25vw,.66rem);white-space:nowrap;color:#b2c1d8;font-variant-numeric:tabular-nums}
+.bar .track{height:96px;display:flex;align-items:flex-end;border-radius:5px;background:rgba(255,255,255,.055);overflow:hidden}
+.bar .track i{width:100%;height:var(--v);border-radius:5px 5px 0 0;background:linear-gradient(180deg,rgba(127,233,227,.95),rgba(127,233,227,.42))}
+.bar.peak .track i{background:linear-gradient(180deg,#efffb2,var(--lime) 60%,#b7e83a)}
+.bar.peak small{color:var(--lime);font-weight:850}
+.halves{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:15px;text-align:center}
+.halves span{display:block;font-size:.69rem;color:#9db0c9;font-weight:700}
+.halves b{display:block;font-size:clamp(1.1rem,5.3vw,1.42rem);letter-spacing:-.04em}
+.halves .mid{font-size:1rem;color:var(--dim)}
+.halves .up{color:var(--a)}
+.quarter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:13px}
+.quarter div{min-width:0;text-align:center;padding:9px 2px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025)}
+.quarter small{display:block;color:#a5b4cb;font-size:.66rem;margin-bottom:2px}
+.quarter b{font-size:clamp(.88rem,4.2vw,1.12rem);color:var(--mint);letter-spacing:-.03em}
+.quarter div:last-child{border-color:rgba(217,255,94,.35);background:rgba(217,255,94,.08)}
+.quarter div:last-child b{color:var(--lime)}
+.legend{margin-top:8px;font-size:.71rem;color:var(--dim);line-height:1.5}
+
+/* ---------- 力量 ---------- */
+.lifts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lift{padding:12px 11px;border-radius:14px;min-width:0;background:linear-gradient(160deg,rgba(207,188,255,.14),rgba(207,188,255,.03));border:1px solid rgba(207,188,255,.18)}
+.lift span{font-size:.7rem;color:#c6bfe0;font-weight:700;display:block}
+.lift b{display:block;font-size:clamp(1.16rem,5.4vw,1.5rem);letter-spacing:-.05em;line-height:1.1;margin:3px 0 2px;white-space:nowrap}
+.lift b em{font-style:normal;font-size:.49em;font-weight:700;color:#e3d8ff;margin-left:.18em}
+.lift i{font-style:normal;font-size:.68rem;color:var(--lilac);font-weight:750}
+.share{margin-top:11px;font-size:.8rem;color:#c8d5e8;line-height:1.56}
+.share b{color:var(--lilac);font-size:.94rem;letter-spacing:-.02em}
+.muscle{margin-top:13px;display:grid;gap:7px}
+.mrow{display:grid;grid-template-columns:4.4em 1fr 3em;gap:9px;align-items:center}
+.mrow span{font-size:.74rem;color:#c3d0e4;white-space:nowrap}
+.mrow .mt{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.mrow .mt i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,rgba(207,188,255,.35),var(--lilac))}
+.mrow i.lv{font-style:normal;font-size:.66rem;color:var(--dim);text-align:right}
+.mrow.hot i.lv{color:var(--lilac)}
+.mlegend{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:.68rem;color:var(--dim)}
+.mlegend .g{height:7px;flex:1;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(207,188,255,.5),var(--lilac))}
+
+/* ---------- 三个月 ---------- */
+.months{display:grid;gap:8px}
+.mo{display:grid;grid-template-columns:3.2em 1fr;gap:11px;align-items:center;padding:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:13px}
+.mo .m{font-size:.8rem;line-height:1.15;color:#18192a;background:#c9b7f5;text-align:center;border-radius:9px;padding:8px 2px;font-weight:800;white-space:nowrap}
+.mo:first-child .m{background:var(--lime)}
+.mo h3{font-size:.86rem;letter-spacing:-.01em}
+.mo p{color:#b8c7da;font-size:.74rem;margin-top:2px;line-height:1.42}
+.cnt{margin-top:14px}
+.cnt-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:.71rem;color:#a5b4cb;margin-bottom:6px}
+.cnt-title b{color:var(--a);font-weight:800}
+.cbars{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:50px}
+.cbars i{display:block;width:100%;height:var(--h);background:rgba(255,255,255,.11);border-radius:4px 4px 0 0}
+.cbars i.p{background:linear-gradient(180deg,var(--lilac),#a98ee8)}
+.cx{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font-size:.55rem;color:#75849d;text-align:center;margin-top:4px}
+
+/* ---------- 心率 ---------- */
+.hr{position:relative;margin:2px 0 0}
+.hr svg{display:block;width:100%;height:auto}
+.hr .grid{stroke:rgba(255,255,255,.10);stroke-dasharray:4 5;stroke-width:1}
+.hr .ax{stroke:rgba(255,255,255,.10);stroke-width:1}
+.hr .tick{fill:#7f90a8;font-size:9px;font-family:-apple-system,"PingFang SC",sans-serif}
+.hr .line{fill:none;stroke:var(--coral);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.hr .dot{fill:#101a2b;stroke:var(--coral);stroke-width:2}
+.hrfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}
+.hrfacts div{min-width:0;text-align:center;padding:9px 3px;border-radius:12px;background:rgba(255,143,122,.08);border:1px solid rgba(255,143,122,.2)}
+.hrfacts b{display:block;font-size:clamp(1rem,4.6vw,1.24rem);letter-spacing:-.03em;color:var(--coral);line-height:1.1}
+.hrfacts small{display:block;font-size:.63rem;color:#b9c7dc;margin-top:2px}
+
+/* ---------- 年底 ---------- */
+.tl{display:grid}
+.tl-row{display:grid;grid-template-columns:3.5em 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.tl-row:last-child{border-bottom:0}
+.tl-row .d{font-size:.72rem;color:#8fa1bc;font-weight:700;font-variant-numeric:tabular-nums}
+.tl-row .w{font-size:.87rem;color:#eef3fb;font-weight:700;letter-spacing:-.01em}
+.tl-row .v{font-size:.8rem;color:var(--a);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl-row.run .w{color:var(--mint)}
+.tl-row.run .v{color:var(--mint)}
+
+/* ---------- 收拍 ---------- */
+blockquote{background:linear-gradient(158deg,#e2d6ff,var(--lilac) 70%,#bfa6fb);color:#1d1830;border:0;box-shadow:0 26px 50px -38px rgba(207,188,255,.55)}
+blockquote .eyebrow{color:#4a3f6a;margin-bottom:9px;opacity:.82}
+blockquote p{font-size:clamp(.96rem,4.3vw,1.14rem);font-weight:700;line-height:1.6;letter-spacing:-.014em}
+blockquote p+p{margin-top:.7em;font-size:clamp(.86rem,3.8vw,.98rem);font-weight:600;color:#342d4e}
+footer{padding:8px 6px 0;color:#7d90aa;text-align:center;font-size:.64rem;font-weight:700;letter-spacing:.18em}
+
+@media(max-width:330px){
+  .attend{flex-direction:column;align-items:flex-start;gap:12px}
+  .cell b{font-size:1rem}
+  .y b{font-size:1.06rem}
+}
+</style>
+</head>
+<body>
+<main>
+
+<!-- ===== 封面 ===== -->
+<header>
+  <figure class="avatar"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KyIib0mLKoaa1ExZTCocbpstnce" alt="胖虎的头像" width="360" height="360"></figure>
+  <h1><span class="name">胖虎的年度运动报告</span><span class="year">2026</span></h1>
+  <div class="hero-rule"></div>
+  <p class="lede">365 天，动了 183 天——练一天歇一天，刚刚好。</p>
+</header>
+
+<!-- ===== 四个大数 ===== -->
+<section class="board" aria-label="全年核心数据">
+  <div><b class="num">390.93<span class="u">万步</span></b><small>3,909,300 步</small></div>
+  <div><b class="num">183<span class="u">天</span></b><small>有运动的日子</small></div>
+  <div><b class="num">101,428<span class="u">千卡</span></b><small>运动消耗</small></div>
+  <div><b class="num">269.9<span class="u">小时</span></b><small>折合 11.2 天</small></div>
+</section>
+
+<!-- ===== 01 数据 ===== -->
+<section>
+  <p class="tag">01 / 先看数据</p>
+  <h2>这一年你动了多少</h2>
+
+  <div class="ledger">
+    <div class="cell"><div class="lab"><svg viewBox="0 0 24 24"><path d="M4 17h4l3-6 4 5h5"/><circle cx="4" cy="17" r="1.4"/><circle cx="20" cy="16" r="1.4"/></svg><span>距离</span></div><b class="num">182.1<em>公里</em></b><i>其中跑步 135.16 公里</i></div>
+    <div class="cell"><div class="lab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/></svg><span>时长</span></div><b class="num">269:52:52</b><i>每次平均 79 分钟</i></div>
+    <div class="cell"><div class="lab"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 5.6 6 9a6 6 0 01-12 0c0-3.4 3-5 6-9z"/></svg><span>卡路里</span></div><b class="num">101,428<em>千卡</em></b><i>日均 278 千卡</i></div>
+    <div class="cell"><div class="lab"><svg viewBox="0 0 24 24"><circle cx="13.4" cy="4.8" r="1.7"/><path d="M12.6 8.2l-2.4 4.6 3.2 1.5 1.6-4.2"/><path d="M10.2 12.8l-1.6 5.6"/><path d="M14.6 14.3l1.4 5.2"/></svg><span>步数</span></div><b class="num">3,909,300<em>步</em></b><i>日均 1.07 万步</i></div>
+    <div class="cell"><div class="lab"><svg viewBox="0 0 24 24"><path d="M3 19l6-9 4 5 3-4 5 8z"/><circle cx="17" cy="6" r="1.3"/></svg><span>爬升</span></div><b class="num">3,305<em>米</em></b><i>离富士山顶差 471 米</i></div>
+    <div class="cell"><div class="lab"><svg viewBox="0 0 24 24"><path d="M3.5 20.5h4v-4.2h4.2v-4.2h4.2V7.9h4.6"/></svg><span>爬楼</span></div><b class="num">11,941<em>层</em></b><i>日均 33 层</i></div>
+  </div>
+
+  <p class="convert">
+    <b>换算一下：</b>182.1 公里＝455 个 400 米标准圈，够绕到天黑；累计爬升 3,305 米，离富士山顶只差 471 米，山顶在那儿等着；消耗 101,428 千卡，约合 253 碗米饭——吃饭可以理直气壮一点。
+  </p>
+
+  <p class="note-line">
+    全年训练时长 269:52:52，念起来像个倒计时。其中 <b>65:46:27 交给了抗阻训练</b>——有氧和力量各走一条线，谁也没挤着谁。
+  </p>
+</section>
+
+<!-- ===== 02 和去年比 ===== -->
+<section>
+  <p class="tag">02 / 和去年比</p>
+  <h2 class="en">Better than yesterday</h2>
+  <p class="sub">八项同比全部为正——去年攒的底子，今年全用上了。</p>
+
+  <div class="yoy">
+    <div class="y"><span>日均中高强度</span><b>+36.6<em>%</em></b><i>每天多挤出 14.4 分钟，一年就是 86 小时</i></div>
+    <div class="y"><span>日均步数</span><b>+101<em>步</em></b><i>一天多绕一个街口，一年 3.7 万步</i></div>
+    <div class="y"><span>活动记录</span><b>+21<em>次</em></b><i>全年 204 次，平均每周近 4 次</i></div>
+    <div class="y"><span>记录活动时长</span><b>+44.0<em>小时</em></b><i>249.6 小时，相当于多出 33 次 80 分钟的训练</i></div>
+    <div class="y"><span>运动天数</span><b>+3.4<em>%</em></b><i>183 天，比去年多 6 天</i></div>
+    <div class="y"><span>力量训练消耗</span><b>+32.6<em>%</em></b><i>全年 23,124 千卡</i></div>
+    <div class="y"><span>力量训练时长</span><b>+12:21:48</b><i>全年 65:46:27，多出 12 个多小时</i></div>
+    <div class="y"><span>短期训练负荷</span><b>+73.7</b><i>同样时间，能扛的重量明显变大了</i></div>
+  </div>
+
+  <p class="note-line">
+    八项全部为正，而且互不打架——跑量、频次、力量、负荷，<b>四条线同时抬起来了</b>。
+  </p>
+</section>
+
+<!-- ===== 03 节奏 ===== -->
+<section class="mint">
+  <p class="tag">03 / 节奏</p>
+  <h2>365 天，动了 183 天</h2>
+  <p class="sub">隔天一次，正好是练一天、歇一天。</p>
+
+  <div class="attend">
+    <div class="ring" role="img" aria-label="全年 365 天中有 183 天运动，占 50.1%">
+      <div class="in"><b class="num">183</b><small>天 / 365</small><em class="num">50.1%</em></div>
+    </div>
+    <div class="facts">
+      <p><b class="num">每周 3.5 天</b><s>隔天一次，节奏基本没乱</s></p>
+      <p><b class="num">比去年多 6 天</b><s>摊到每个月，差不多多出半天</s></p>
+      <p><b class="num">运动日平均 88 分钟</b><s>一开练就是一个半小时</s></p>
+    </div>
+  </div>
+
+  <p class="note-line">
+    隔天一次的好处，是<b>不用每天早上重新下决心</b>——歇的那天，本来就是计划的一部分。
+  </p>
+</section>
+
+<!-- ===== 04 心跳 ===== -->
+<section class="coral">
+  <p class="tag">04 / 心跳</p>
+  <h2>这条线，一年没怎么动过</h2>
+  <p class="sub">静止心率 · 每月，次/分</p>
+
+  <div class="hr">
+    <svg viewBox="0 0 320 124" role="img" aria-label="2026 年各月静止心率，全年在 49 到 52 之间">
+      <line class="grid" x1="30" y1="16" x2="312" y2="16"/>
+      <line class="grid" x1="30" y1="56" x2="312" y2="56"/>
+      <line class="grid" x1="30" y1="96" x2="312" y2="96"/>
+      <line class="ax" x1="30" y1="16" x2="30" y2="96"/>
+      <text class="tick" x="2" y="19">60</text>
+      <text class="tick" x="2" y="59">50</text>
+      <text class="tick" x="2" y="99">40</text>
+      <polyline class="line" points="36,56 60,56 84,52 108,60 132,56 156,60 180,52 204,48 228,48 252,48 276,52 300,48"/>
+      <circle class="dot" cx="36" cy="56" r="3.2"/><circle class="dot" cx="60" cy="56" r="3.2"/>
+      <circle class="dot" cx="84" cy="52" r="3.2"/><circle class="dot" cx="108" cy="60" r="3.2"/>
+      <circle class="dot" cx="132" cy="56" r="3.2"/><circle class="dot" cx="156" cy="60" r="3.2"/>
+      <circle class="dot" cx="180" cy="52" r="3.2"/><circle class="dot" cx="204" cy="48" r="3.2"/>
+      <circle class="dot" cx="228" cy="48" r="3.2"/><circle class="dot" cx="252" cy="48" r="3.2"/>
+      <circle class="dot" cx="276" cy="52" r="3.2"/><circle class="dot" cx="300" cy="48" r="3.2"/>
+      <text class="tick" x="33" y="112">1</text><text class="tick" x="57" y="112">2</text><text class="tick" x="81" y="112">3</text>
+      <text class="tick" x="105" y="112">4</text><text class="tick" x="129" y="112">5</text><text class="tick" x="153" y="112">6</text>
+      <text class="tick" x="177" y="112">7</text><text class="tick" x="201" y="112">8</text><text class="tick" x="225" y="112">9</text>
+      <text class="tick" x="249" y="112">10</text><text class="tick" x="273" y="112">11</text><text class="tick" x="295" y="112">12</text>
+    </svg>
+  </div>
+
+  <div class="hrfacts">
+    <div><b class="num">49</b><small>全年最低</small></div>
+    <div><b class="num">52</b><small>全年最高</small></div>
+    <div><b class="num">3</b><small>十二个月的全部波动</small></div>
+  </div>
+
+  <p class="note-line">
+    十二个点都在 50 上下，最高也没到 53。<b>练得比去年多，安静时的心跳没跟着涨</b>——线越平，说明加的量你接得住。
+  </p>
+</section>
+
+<!-- ===== 05 强度 ===== -->
+<section class="mint">
+  <p class="tag">05 / 强度</p>
+  <h2>6 月之后，像是换了个档</h2>
+  <p class="sub">每月日均中高强度 · 分钟</p>
+
+  <div class="chartbox">
+    <ol class="chart" aria-label="2026 年各月日均中高强度活动分钟">
+      <li class="bar"><small>42.6</small><div class="track"><i style="--v:64.6%"></i></div><span>1</span></li>
+      <li class="bar"><small>38.1</small><div class="track"><i style="--v:57.8%"></i></div><span>2</span></li>
+      <li class="bar"><small>54.8</small><div class="track"><i style="--v:83.2%"></i></div><span>3</span></li>
+      <li class="bar"><small>46.6</small><div class="track"><i style="--v:70.7%"></i></div><span>4</span></li>
+      <li class="bar"><small>40.5</small><div class="track"><i style="--v:61.5%"></i></div><span>5</span></li>
+      <li class="bar"><small>62.3</small><div class="track"><i style="--v:94.5%"></i></div><span>6</span></li>
+      <li class="bar"><small>48.9</small><div class="track"><i style="--v:74.2%"></i></div><span>7</span></li>
+      <li class="bar peak"><small>65.9</small><div class="track"><i style="--v:100%"></i></div><span>8</span></li>
+      <li class="bar"><small>63.5</small><div class="track"><i style="--v:96.4%"></i></div><span>9</span></li>
+      <li class="bar"><small>59.8</small><div class="track"><i style="--v:90.7%"></i></div><span>10</span></li>
+      <li class="bar"><small>63.6</small><div class="track"><i style="--v:96.5%"></i></div><span>11</span></li>
+      <li class="bar"><small>59.0</small><div class="track"><i style="--v:89.5%"></i></div><span>12</span></li>
+    </ol>
+  </div>
+
+  <div class="halves">
+    <div><span>上半年日均</span><b class="num">47.5</b></div>
+    <div class="mid">→</div>
+    <div><span>下半年日均</span><b class="num up">60.1</b></div>
+  </div>
+  <p class="legend">下半年平均每天比上半年多动 <b style="color:var(--mint)">12.6 分钟</b>，涨幅 26.5%。</p>
+
+  <div class="hair"></div>
+
+  <div class="quarter">
+    <div><small>一季度</small><b class="num">+12.4</b></div>
+    <div><small>二季度</small><b class="num">+4.8</b></div>
+    <div><small>三季度</small><b class="num">+15.0</b></div>
+    <div><small>四季度</small><b class="num">+26.4</b></div>
+  </div>
+  <p class="legend">各季度日均中高强度增量（分钟，对比去年同季）。四次全是正数。</p>
+
+  <p class="note-line">
+    6 月像被拨了一下开关：日均从四十几分钟提到 62.3，之后再没掉回 50 以下。最后一个季度又加 <b>26.4 分钟</b>——年底不减速。
+  </p>
+</section>
+
+<!-- ===== 05 力量 ===== -->
+<section class="lilac">
+  <p class="tag">06 / 力量</p>
+  <h2>65 小时 46 分，花在器械上</h2>
+  <p class="sub">四分之一的活动时间，留在器械区。</p>
+
+  <div class="lifts">
+    <div class="lift"><span>力量消耗</span><b class="num">23,124<em>千卡</em></b><i>↑ 32.6% 较去年</i></div>
+    <div class="lift"><span>力量时长</span><b class="num">65:46:27</b><i>↑ 12:21:48 较去年</i></div>
+  </div>
+
+  <p class="share">
+    力量占了全年活动时长 <b>24.4%</b>。时长只多了 23%，消耗多了 32.6%——<b>同样的时间，杠铃更沉了。</b>
+  </p>
+
+  <div class="muscle" aria-label="主要锻炼肌肉时长分布">
+    <div class="mrow hot"><span>股四头</span><div class="mt"><i style="--w:100%"></i></div><i class="lv">最高</i></div>
+    <div class="mrow hot"><span>臀 · 腘绳</span><div class="mt"><i style="--w:92%"></i></div><i class="lv">次高</i></div>
+    <div class="mrow hot"><span>背部</span><div class="mt"><i style="--w:80%"></i></div><i class="lv">较高</i></div>
+    <div class="mrow"><span>肩</span><div class="mt"><i style="--w:58%"></i></div><i class="lv">中等</i></div>
+    <div class="mrow"><span>胸</span><div class="mt"><i style="--w:33%"></i></div><i class="lv">偏低</i></div>
+    <div class="mrow"><span>核心</span><div class="mt"><i style="--w:15%"></i></div><i class="lv">很低</i></div>
+    <div class="mrow"><span>小腿</span><div class="mt"><i style="--w:6%"></i></div><i class="lv">零星</i></div>
+  </div>
+  <div class="mlegend"><span>时间短</span><div class="g"></div><span>时间长</span></div>
+
+  <p class="note-line">
+    力气基本都给了下肢和背，胸肩搭了把手，核心和小腿在旁边看着。<b>分工挺明确。</b>
+  </p>
+</section>
+
+<!-- ===== 06 三个月 ===== -->
+<section class="lilac">
+  <p class="tag">07 / 三个月</p>
+  <h2>三个月份，各留了一个纪录</h2>
+
+  <div class="months">
+    <article class="mo"><div class="m">8 月</div><div><h3>20 次，全年最多</h3><p>日均 65.9 分钟，也是全年最高；训练负荷同为峰值。</p></div></article>
+    <article class="mo"><div class="m">9 月</div><div><h3>19 次，紧接 8 月</h3><p>没有回落，连着两个月停在同一个高位。</p></div></article>
+    <article class="mo"><div class="m">6 月</div><div><h3>28.3 小时，全年最长</h3><p>唯一破 28 小时的月份，也是下半年抬升的起点。</p></div></article>
+  </div>
+
+  <div class="cnt">
+    <div class="cnt-title"><span>每月中高强度运动次数</span><span><b>8 月 20 次</b>全年最多</span></div>
+    <div class="cbars" aria-hidden="true">
+      <i style="--h:50%"></i><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:50%"></i>
+      <i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:75%"></i><i class="p" style="--h:100%"></i>
+      <i style="--h:95%"></i><i style="--h:80%"></i><i style="--h:70%"></i><i style="--h:65%"></i>
+    </div>
+    <div class="cx" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+  </div>
+
+  <p class="note-line">
+    7 月 15 次、8 月 20 次、9 月 19 次——连着三个月高，下半年的曲线就是这一段抬起来的。
+  </p>
+</section>
+
+<!-- ===== 08 年底 ===== -->
+<section class="mint">
+  <p class="tag">08 / 年底那两周</p>
+  <h2>最后十二天，五场</h2>
+  <p class="sub">12/18 – 12/29</p>
+
+  <div class="tl">
+    <div class="tl-row"><span class="d">12/18</span><span class="w">力量训练</span><span class="v num">53:06</span></div>
+    <div class="tl-row"><span class="d">12/22</span><span class="w">羽毛球</span><span class="v num">2:03:56</span></div>
+    <div class="tl-row"><span class="d">12/24</span><span class="w">羽毛球</span><span class="v num">1:33:39</span></div>
+    <div class="tl-row run"><span class="d">12/27</span><span class="w">跑步</span><span class="v num">8.01 公里</span></div>
+    <div class="tl-row"><span class="d">12/29</span><span class="w">羽毛球</span><span class="v num">1:41:43</span></div>
+  </div>
+
+  <p class="note-line">
+    三次羽毛球加起来 <b>5 小时 19 分</b>，中间还夹了一个 8 公里的跑步。年底最容易松的那两周，12 月的步数反倒冲成全年最高——<b>最后一根柱子，还在往上走。</b>
+  </p>
+</section>
+
+<!-- ===== 09 收拍 ===== -->
+<blockquote>
+  <p class="eyebrow">09 / 收拍</p>
+  <p>明年继续约羽毛球。多打几个舍不得结束的回合，收拍时再问一句：下周还来吗？</p>
+  <p>哎呀，球拍先别收。2027 的场地已经留好了，就看谁先喊开始。</p>
+</blockquote>
+
+<footer>2026 IN MOTION</footer>
+
+</main>
+</body>
+</html>
